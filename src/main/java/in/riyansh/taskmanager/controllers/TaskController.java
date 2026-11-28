@@ -1,6 +1,8 @@
 package in.riyansh.taskmanager.controllers;
 
 import in.riyansh.taskmanager.dto.CreateTaskDTO;
+import in.riyansh.taskmanager.dto.ErrorResponseDTO;
+import in.riyansh.taskmanager.dto.UpdateTaskDTO;
 import in.riyansh.taskmanager.entities.TaskEntity;
 import in.riyansh.taskmanager.services.TaskService;
 import org.springframework.http.ResponseEntity;
