@@ -2,4 +2,4 @@ spring:
   application:
     name: TaskManager
 server:
-  port: 3232
+  port: 1084
