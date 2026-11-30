@@ -10,11 +10,11 @@ import java.util.ArrayList;
 @Service
 public class TaskService
 {
-    private ArrayList<TaskEntity> tasks = new ArrayList<>();
-    private final SimpleDateFormat deadlineFormatter = new SimpleDateFormat("YYYY-MM-DD");
+    private final ArrayList<TaskEntity> tasks = new ArrayList<>();
+    private final SimpleDateFormat deadlineFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private int taskId = 1;
 
-    public TaskEntity addTask(String title, String description, String deadline, boolean completed) throws ParseException
+    public void addTask(String title, String description, String deadline, boolean completed) throws ParseException
     {
         TaskEntity te = new TaskEntity();
         te.setId(taskId);
@@ -24,7 +24,6 @@ public class TaskService
         te.setCompleted(completed);
         taskId++;
         tasks.add(te);
-        return te;
     }
 
     public ArrayList<TaskEntity> getTasks()

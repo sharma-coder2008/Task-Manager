@@ -25,17 +25,17 @@ public class NoteService
     static class TaskNotesHolder
     {
         protected int noteId = 1;
-        protected ArrayList<NoteEntity> notes =  new ArrayList<>();
+        protected ArrayList<NoteEntity> notes = new ArrayList<>();
     }
 
     public List<NoteEntity> getNotesForTask(int taskId)
     {
         TaskEntity task = taskService.getTaskById(taskId);
-        if(task == null)
+        if (task == null)
         {
             return null;
         }
-        if(taskNotesHolders.get(taskId)==null)
+        if (taskNotesHolders.get(taskId) == null)
         {
             taskNotesHolders.put(taskId, new TaskNotesHolder());
         }
@@ -45,11 +45,11 @@ public class NoteService
     public NoteEntity addNotesForTask(int taskId, String title, String body)
     {
         TaskEntity task = taskService.getTaskById(taskId);
-        if(task == null)
+        if (task == null)
         {
             return null;
         }
-        if(taskNotesHolders.get(taskId)==null)
+        if (taskNotesHolders.get(taskId) == null)
         {
             taskNotesHolders.put(taskId, new TaskNotesHolder());
         }
