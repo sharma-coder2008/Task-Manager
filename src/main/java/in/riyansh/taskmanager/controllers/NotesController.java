@@ -23,6 +23,7 @@ public class NotesController
     public ResponseEntity<List<NoteEntity>> getNotes(@PathVariable("tasksId") Integer tasksId)
     {
         var notes = ns.getNotesForTask(tasksId);
+        System.out.println("notes = " + notes);
         return ResponseEntity.ok(notes);
     }
 
