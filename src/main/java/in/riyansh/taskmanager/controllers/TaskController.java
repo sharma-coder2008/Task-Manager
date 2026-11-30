@@ -37,8 +37,8 @@ public class TaskController
     public ResponseEntity<TaskEntity> getTaskById(@PathVariable int myId)
     {
         var task = taskService.getTaskById(myId);
-        if(task == null)
-        {
+        var notes = noteService.getNotesForTask(myId);
+        if(task == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(task);
