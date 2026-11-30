@@ -41,6 +41,7 @@ public class TaskController
         if(task == null) {
             return ResponseEntity.notFound().build();
         }
+        task.setNotes(notes);
         return ResponseEntity.ok(task);
     }
 
