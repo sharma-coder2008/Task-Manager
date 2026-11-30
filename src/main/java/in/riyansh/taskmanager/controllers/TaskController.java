@@ -2,10 +2,12 @@ package in.riyansh.taskmanager.controllers;
 
 import in.riyansh.taskmanager.dto.CreateTaskDTO;
 import in.riyansh.taskmanager.dto.ErrorResponseDTO;
+import in.riyansh.taskmanager.dto.TaskResponseDTO;
 import in.riyansh.taskmanager.dto.UpdateTaskDTO;
 import in.riyansh.taskmanager.entities.TaskEntity;
 import in.riyansh.taskmanager.services.NoteService;
 import in.riyansh.taskmanager.services.TaskService;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +21,7 @@ public class TaskController
     //Dependency Injection - Constructor Injection
     private final TaskService taskService;
     private final NoteService noteService;
+    private final ModelMapper modelMapper = new ModelMapper();
 
     public TaskController(TaskService taskService, NoteService noteService)
     {
@@ -38,14 +41,16 @@ public class TaskController
     }
 
     @GetMapping("/{myId}")
-    public ResponseEntity<TaskEntity> getTaskById(@PathVariable int myId)
+    public ResponseEntity<TaskResponseDTO> getTaskById(@PathVariable int myId)
     {
         var task = taskService.getTaskById(myId);
         var notes = noteService.getNotesForTask(myId);
         if(task == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(task);
+        var taskResponse = modelMapper.map(task, TaskResponseDTO.class);
+        taskResponse.setNotes(notes);
+        return ResponseEntity.ok(taskResponse);
     }
 
     @PostMapping
