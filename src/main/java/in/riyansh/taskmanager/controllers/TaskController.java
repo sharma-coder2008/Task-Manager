@@ -22,6 +22,7 @@ public class TaskController
     public TaskController(TaskService taskService, NoteService noteService)
     {
         this.taskService = taskService;
+        this.noteService = noteService;
     }
 
     //Dependency Injection - Field Injection
