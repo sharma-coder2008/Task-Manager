@@ -52,7 +52,9 @@ public class NoteService
         {
             taskNotesHolders.put(taskId, new TaskNotesHolder());
         }
-        TaskNotesHolder tnh = new TaskNotesHolder();
+
+        TaskNotesHolder tnh = taskNotesHolders.get(taskId);   // fix: map se holder lo, naya mat banao
+
         NoteEntity note = new NoteEntity();
         note.setId(tnh.noteId);
         note.setTitle(title);
