@@ -11,10 +11,13 @@ import java.util.List;
 @Service
 public class NoteService
 {
-    private HashMap<Integer, TaskNotesHolder> taskNotesHolders = new HashMap<>();
-    //Dependency Injection - Constructor Injection
-    private TaskService taskService;
-    public NoteService(TaskService taskService) {
+    private final HashMap<Integer, TaskNotesHolder> taskNotesHolders = new HashMap<>();
+
+    // Constructor Injection
+    private final TaskService taskService;
+
+    public NoteService(TaskService taskService)
+    {
         this.taskService = taskService;
     }
 
