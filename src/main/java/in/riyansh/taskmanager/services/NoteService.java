@@ -21,10 +21,8 @@ public class NoteService
         this.taskService = taskService;
     }
 
-    private int notesId = 1;
-
-    //Creating a class for holding a list of notes for a given task
-    class TaskNotesHolder
+    // Holds the notes list and next note id for one task
+    static class TaskNotesHolder
     {
         protected int noteId = 1;
         protected ArrayList<NoteEntity> notes =  new ArrayList<>();
