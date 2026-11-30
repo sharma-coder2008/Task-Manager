@@ -17,7 +17,9 @@ public class TaskController
 {
     //Dependency Injection - Constructor Injection
     private final TaskService taskService;
-    public TaskController(TaskService taskService)
+    private final NoteService noteService;
+
+    public TaskController(TaskService taskService, NoteService noteService)
     {
         this.taskService = taskService;
     }
